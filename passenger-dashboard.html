@@ -1,0 +1,589 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Passenger Dashboard | Wimark Logistics</title>
+
+<style>
+:root {
+  --navy:#101c35;
+  --gold:#f2a900;
+  --white:#fff;
+  --light:#f4f6fa;
+  --text:#263247;
+  --muted:#788398;
+  --border:#e1e5ed;
+  --green:#16834a;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
+body {
+  background:var(--light);
+  color:var(--text);
+}
+
+header {
+  background:var(--navy);
+  color:white;
+  padding:17px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.logo {
+  font-size:23px;
+  font-weight:bold;
+}
+
+.logo span {
+  color:var(--gold);
+}
+
+.header-right {
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+
+.header-right a {
+  color:white;
+  text-decoration:none;
+  font-size:14px;
+}
+
+.logout {
+  background:var(--gold);
+  color:var(--navy)!important;
+  padding:10px 17px;
+  border-radius:5px;
+  font-weight:bold;
+}
+
+.layout {
+  display:grid;
+  grid-template-columns:230px 1fr;
+  min-height:calc(100vh - 65px);
+}
+
+.sidebar {
+  background:white;
+  padding:25px 15px;
+  border-right:1px solid var(--border);
+}
+
+.sidebar h3 {
+  color:var(--navy);
+  padding:0 12px 20px;
+}
+
+.sidebar a {
+  display:block;
+  padding:14px 12px;
+  margin-bottom:7px;
+  text-decoration:none;
+  color:var(--text);
+  border-radius:6px;
+  font-size:14px;
+}
+
+.sidebar a.active,
+.sidebar a:hover {
+  background:#fff4d5;
+  color:var(--navy);
+  font-weight:bold;
+}
+
+main {
+  padding:30px;
+  max-width:1200px;
+  width:100%;
+  margin:auto;
+}
+
+.welcome {
+  margin-bottom:25px;
+}
+
+.welcome h1 {
+  font-size:27px;
+  color:var(--navy);
+  margin-bottom:7px;
+}
+
+.welcome p {
+  color:var(--muted);
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin-bottom:25px;
+}
+
+.stat-card {
+  background:white;
+  padding:20px;
+  border-radius:9px;
+  box-shadow:0 3px 12px rgba(0,0,0,.03);
+}
+
+.stat-card p {
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:10px;
+}
+
+.stat-card h2 {
+  color:var(--navy);
+  font-size:25px;
+}
+
+.content-grid {
+  display:grid;
+  grid-template-columns:1.3fr .7fr;
+  gap:22px;
+}
+
+.card {
+  background:white;
+  padding:25px;
+  border-radius:10px;
+  margin-bottom:22px;
+  box-shadow:0 3px 12px rgba(0,0,0,.03);
+}
+
+.card h2 {
+  color:var(--navy);
+  font-size:19px;
+  margin-bottom:20px;
+}
+
+.form-group {
+  margin-bottom:17px;
+}
+
+label {
+  display:block;
+  margin-bottom:8px;
+  font-size:13px;
+  font-weight:bold;
+  color:var(--navy);
+}
+
+input,select {
+  width:100%;
+  padding:13px;
+  border:1px solid var(--border);
+  border-radius:6px;
+  outline:none;
+  background:white;
+  font-size:14px;
+}
+
+input:focus,select:focus {
+  border-color:var(--gold);
+}
+
+.two-columns {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+.btn {
+  border:none;
+  background:var(--gold);
+  color:var(--navy);
+  padding:14px;
+  border-radius:6px;
+  font-weight:bold;
+  cursor:pointer;
+  width:100%;
+  font-size:15px;
+}
+
+.btn:hover {
+  background:#d99800;
+}
+
+.small-btn {
+  background:var(--navy);
+  color:white;
+  border:none;
+  padding:10px 15px;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+.ride-card {
+  border:1px solid var(--border);
+  padding:16px;
+  border-radius:8px;
+  margin-bottom:13px;
+}
+
+.ride-card h3 {
+  color:var(--navy);
+  font-size:16px;
+  margin-bottom:10px;
+}
+
+.ride-card p {
+  font-size:13px;
+  color:var(--muted);
+  margin:7px 0;
+}
+
+.fare {
+  color:var(--green);
+  font-size:19px;
+  font-weight:bold;
+  margin:10px 0;
+}
+
+.status {
+  display:inline-block;
+  background:#fff4d5;
+  color:#8a6100;
+  padding:6px 10px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:bold;
+}
+
+.empty {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+}
+
+#message {
+  display:none;
+  padding:13px;
+  background:#e7f7ed;
+  color:var(--green);
+  border-radius:6px;
+  margin-top:15px;
+  font-size:13px;
+}
+
+footer {
+  text-align:center;
+  padding:20px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+@media(max-width:850px) {
+  .layout {
+    grid-template-columns:1fr;
+  }
+
+  .sidebar {
+    display:flex;
+    overflow-x:auto;
+    padding:10px;
+    border-right:none;
+  }
+
+  .sidebar h3 {
+    display:none;
+  }
+
+  .sidebar a {
+    white-space:nowrap;
+    margin:0 5px;
+  }
+
+  .content-grid {
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-width:550px) {
+  main {
+    padding:18px 12px;
+  }
+
+  .stats {
+    grid-template-columns:1fr;
+  }
+
+  .two-columns {
+    grid-template-columns:1fr;
+  }
+
+  .welcome h1 {
+    font-size:23px;
+  }
+
+  .card {
+    padding:18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">WIMARK <span>LOGISTICS</span></div>
+
+  <div class="header-right">
+    <a href="#">My Profile</a>
+    <a href="login.html" class="logout" onclick="logout()">Logout</a>
+  </div>
+</header>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <h3>PASSENGER MENU</h3>
+    <a href="#" class="active">Dashboard</a>
+    <a href="#booking">Book a Ride</a>
+    <a href="#offers">Driver Offers</a>
+    <a href="#history">Ride History</a>
+    <a href="#">My Profile</a>
+  </aside>
+
+  <main>
+
+    <section class="welcome">
+      <h1>Welcome, Passenger!</h1>
+      <p>Where would you like to go today?</p>
+    </section>
+
+    <section class="stats">
+
+      <div class="stat-card">
+        <p>Total Rides</p>
+        <h2 id="totalRides">0</h2>
+      </div>
+
+      <div class="stat-card">
+        <p>Active Requests</p>
+        <h2 id="activeRides">0</h2>
+      </div>
+
+      <div class="stat-card">
+        <p>Completed Rides</p>
+        <h2>0</h2>
+      </div>
+
+    </section>
+
+    <div class="content-grid">
+
+      <section>
+
+        <div class="card" id="booking">
+
+          <h2>Book a New Ride</h2>
+
+          <form id="bookingForm">
+
+            <div class="form-group">
+              <label for="pickup">Pickup Location</label>
+              <input type="text" id="pickup"
+                     placeholder="Enter your pickup location" required>
+            </div>
+
+            <div class="form-group">
+              <label for="destination">Destination</label>
+              <input type="text" id="destination"
+                     placeholder="Where are you going?" required>
+            </div>
+
+            <div class="two-columns">
+
+              <div class="form-group">
+                <label for="vehicle">Vehicle Type</label>
+                <select id="vehicle" required>
+                  <option value="">Choose vehicle</option>
+                  <option>Economy</option>
+                  <option>Comfort</option>
+                  <option>SUV</option>
+                  <option>Motorcycle</option>
+                  <option>Tricycle</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="passengers">Passengers</label>
+                <select id="passengers" required>
+                  <option value="1">1 Passenger</option>
+                  <option value="2">2 Passengers</option>
+                  <option value="3">3 Passengers</option>
+                  <option value="4">4 Passengers</option>
+                  <option value="5">5 Passengers</option>
+                  <option value="6">6 Passengers</option>
+                </select>
+              </div>
+
+            </div>
+
+            <div class="form-group">
+              <label for="fare">Your Proposed Fare (₦)</label>
+              <input type="number" id="fare"
+                     placeholder="Enter your offer"
+                     min="100" step="50" required>
+            </div>
+
+            <button type="submit" class="btn">
+              Request a Ride
+            </button>
+
+            <div id="message"></div>
+
+          </form>
+        </div>
+
+        <div class="card" id="offers">
+          <h2>Driver Offers</h2>
+          <p class="empty">
+            When drivers respond to your ride request, their offers will
+            appear here. You will be able to compare and accept an offer.
+          </p>
+        </div>
+
+      </section>
+
+      <section>
+
+        <div class="card">
+          <h2>My Current Request</h2>
+          <div id="currentRequest">
+            <p class="empty">You don't have an active ride request.</p>
+          </div>
+        </div>
+
+        <div class="card" id="history">
+          <h2>Recent Ride History</h2>
+          <div id="rideHistory">
+            <p class="empty">Your previous rides will appear here.</p>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+</div>
+
+<footer>
+  © 2026 Wimark Logistics. Move Smarter. Travel Better.
+</footer>
+
+<script>
+const bookingForm = document.getElementById("bookingForm");
+
+let rides = [];
+
+function updateDashboard() {
+  document.getElementById("totalRides").textContent = rides.length;
+
+  document.getElementById("activeRides").textContent =
+    rides.filter(ride => ride.status === "Pending").length;
+
+  const current = document.getElementById("currentRequest");
+  const history = document.getElementById("rideHistory");
+
+  const activeRide = rides.find(ride => ride.status === "Pending");
+
+  if (activeRide) {
+    current.innerHTML = `
+      <div class="ride-card">
+        <h3>${activeRide.pickup} → ${activeRide.destination}</h3>
+        <p>Vehicle: ${activeRide.vehicle}</p>
+        <p>Passengers: ${activeRide.passengers}</p>
+        <div class="fare">₦${activeRide.fare.toLocaleString()}</div>
+        <span class="status">${activeRide.status}</span>
+      </div>
+      <button class="small-btn" onclick="cancelRide(${activeRide.id})">
+        Cancel Request
+      </button>
+    `;
+  } else {
+    current.innerHTML =
+      '<p class="empty">You don\'t have an active ride request.</p>';
+  }
+
+  if (rides.length) {
+    history.innerHTML = rides.map(ride => `
+      <div class="ride-card">
+        <h3>${ride.pickup} → ${ride.destination}</h3>
+        <p>Fare: ₦${ride.fare.toLocaleString()}</p>
+        <span class="status">${ride.status}</span>
+      </div>
+    `).join("");
+  } else {
+    history.innerHTML =
+      '<p class="empty">Your previous rides will appear here.</p>';
+  }
+}
+
+bookingForm.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  if (rides.some(ride => ride.status === "Pending")) {
+    alert("You already have an active request. Cancel it before booking another.");
+    return;
+  }
+
+  const ride = {
+    id: Date.now(),
+    pickup: document.getElementById("pickup").value.trim(),
+    destination: document.getElementById("destination").value.trim(),
+    vehicle: document.getElementById("vehicle").value,
+    passengers: document.getElementById("passengers").value,
+    fare: Number(document.getElementById("fare").value),
+    status: "Pending"
+  };
+
+  if (ride.pickup.toLowerCase() === ride.destination.toLowerCase()) {
+    alert("Pickup and destination cannot be the same.");
+    return;
+  }
+
+  rides.unshift(ride);
+
+  document.getElementById("message").style.display = "block";
+  document.getElementById("message").textContent =
+    "Your ride request has been created in this demo.";
+
+  bookingForm.reset();
+  updateDashboard();
+});
+
+function cancelRide(id) {
+  const ride = rides.find(item => item.id === id);
+
+  if (ride && confirm("Are you sure you want to cancel this request?")) {
+    ride.status = "Cancelled";
+    updateDashboard();
+  }
+}
+
+function logout() {
+  // Authentication logout will be connected to the backend later.
+}
+
+updateDashboard();
+</script>
+
+</body>
+</html>

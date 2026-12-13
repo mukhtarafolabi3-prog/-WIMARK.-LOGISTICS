@@ -1,0 +1,884 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Driver Dashboard | Wimark Logistics</title>
+
+<style>
+:root {
+  --navy:#101c35;
+  --gold:#f2a900;
+  --white:#fff;
+  --light:#f4f6fa;
+  --text:#263247;
+  --muted:#788398;
+  --border:#e1e5ed;
+  --green:#16834a;
+  --red:#d93636;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
+body {
+  background:var(--light);
+  color:var(--text);
+}
+
+header {
+  background:var(--navy);
+  color:white;
+  padding:18px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+
+.logo {
+  font-size:23px;
+  font-weight:bold;
+}
+
+.logo span {
+  color:var(--gold);
+}
+
+.header-right {
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.header-right a {
+  color:white;
+  text-decoration:none;
+  font-size:14px;
+}
+
+.logout {
+  background:var(--gold);
+  color:var(--navy)!important;
+  padding:10px 16px;
+  border-radius:5px;
+  font-weight:bold;
+}
+
+.layout {
+  display:grid;
+  grid-template-columns:230px 1fr;
+  min-height:calc(100vh - 65px);
+}
+
+.sidebar {
+  background:white;
+  padding:25px 15px;
+  border-right:1px solid var(--border);
+}
+
+.sidebar h3 {
+  color:var(--navy);
+  padding:0 12px 20px;
+}
+
+.sidebar a {
+  display:block;
+  padding:14px 12px;
+  margin-bottom:7px;
+  text-decoration:none;
+  color:var(--text);
+  border-radius:6px;
+  font-size:14px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background:#fff4d5;
+  color:var(--navy);
+  font-weight:bold;
+}
+
+main {
+  padding:30px;
+  max-width:1250px;
+  width:100%;
+  margin:auto;
+}
+
+.welcome {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+  margin-bottom:25px;
+}
+
+.welcome h1 {
+  color:var(--navy);
+  font-size:27px;
+  margin-bottom:7px;
+}
+
+.welcome p {
+  color:var(--muted);
+}
+
+.online-control {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:white;
+  padding:12px 17px;
+  border-radius:8px;
+}
+
+.online-control span {
+  font-size:13px;
+  font-weight:bold;
+}
+
+.switch {
+  width:48px;
+  height:25px;
+  position:relative;
+}
+
+.switch input {
+  opacity:0;
+  width:0;
+  height:0;
+}
+
+.slider {
+  position:absolute;
+  cursor:pointer;
+  inset:0;
+  background:#ccc;
+  border-radius:30px;
+  transition:.3s;
+}
+
+.slider:before {
+  content:"";
+  position:absolute;
+  width:19px;
+  height:19px;
+  left:3px;
+  bottom:3px;
+  background:white;
+  border-radius:50%;
+  transition:.3s;
+}
+
+.switch input:checked + .slider {
+  background:var(--green);
+}
+
+.switch input:checked + .slider:before {
+  transform:translateX(23px);
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:17px;
+  margin-bottom:25px;
+}
+
+.stat-card {
+  background:white;
+  padding:21px;
+  border-radius:9px;
+  box-shadow:0 3px 12px rgba(0,0,0,.03);
+}
+
+.stat-card p {
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:12px;
+}
+
+.stat-card h2 {
+  color:var(--navy);
+  font-size:24px;
+}
+
+.content-grid {
+  display:grid;
+  grid-template-columns:1.3fr .7fr;
+  gap:22px;
+}
+
+.card {
+  background:white;
+  padding:24px;
+  border-radius:10px;
+  margin-bottom:22px;
+  box-shadow:0 3px 12px rgba(0,0,0,.03);
+}
+
+.card h2 {
+  color:var(--navy);
+  font-size:19px;
+  margin-bottom:20px;
+}
+
+.request-card {
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:18px;
+  margin-bottom:15px;
+}
+
+.request-card h3 {
+  color:var(--navy);
+  font-size:16px;
+  margin-bottom:12px;
+}
+
+.request-card p {
+  font-size:13px;
+  color:var(--muted);
+  margin:8px 0;
+}
+
+.request-fare {
+  color:var(--green);
+  font-size:21px;
+  font-weight:bold;
+  margin:13px 0;
+}
+
+.request-actions {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:15px;
+}
+
+.btn {
+  padding:11px 15px;
+  border:0;
+  border-radius:5px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.accept-btn {
+  background:var(--gold);
+  color:var(--navy);
+}
+
+.offer-btn {
+  background:var(--navy);
+  color:white;
+}
+
+.cancel-btn {
+  background:#ffe5e5;
+  color:var(--red);
+}
+
+.btn:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.offer-input {
+  display:none;
+  margin-top:13px;
+}
+
+.offer-input input {
+  width:100%;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:5px;
+  margin-bottom:10px;
+}
+
+.status {
+  display:inline-block;
+  background:#fff4d5;
+  color:#8a6100;
+  padding:6px 10px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:bold;
+}
+
+.empty {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+}
+
+.trip-info {
+  border:1px solid var(--border);
+  padding:16px;
+  border-radius:8px;
+}
+
+.trip-info p {
+  font-size:13px;
+  margin:9px 0;
+}
+
+.trip-fare {
+  color:var(--green);
+  font-size:22px;
+  font-weight:bold;
+  margin:12px 0;
+}
+
+.message {
+  display:none;
+  padding:12px;
+  border-radius:5px;
+  margin-bottom:15px;
+  font-size:13px;
+  background:#e7f7ed;
+  color:var(--green);
+}
+
+footer {
+  text-align:center;
+  padding:22px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+@media(max-width:950px) {
+  .stats {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .content-grid {
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-width:750px) {
+  .layout {
+    grid-template-columns:1fr;
+  }
+
+  .sidebar {
+    display:flex;
+    overflow-x:auto;
+    padding:10px;
+  }
+
+  .sidebar h3 {
+    display:none;
+  }
+
+  .sidebar a {
+    white-space:nowrap;
+    margin:0 5px;
+  }
+}
+
+@media(max-width:550px) {
+  main {
+    padding:18px 12px;
+  }
+
+  .stats {
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+
+  .stat-card {
+    padding:15px;
+  }
+
+  .stat-card h2 {
+    font-size:20px;
+  }
+
+  .welcome h1 {
+    font-size:23px;
+  }
+
+  .card {
+    padding:17px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">WIMARK <span>LOGISTICS</span></div>
+
+  <div class="header-right">
+    <a href="#">My Profile</a>
+    <a href="login.html" class="logout" onclick="logout()">Logout</a>
+  </div>
+</header>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <h3>DRIVER MENU</h3>
+    <a href="#" class="active">Dashboard</a>
+    <a href="#requests">Ride Requests</a>
+    <a href="#activeTrip">Active Trip</a>
+    <a href="#earnings">My Earnings</a>
+    <a href="#history">Trip History</a>
+  </aside>
+
+  <main>
+
+    <section class="welcome">
+      <div>
+        <h1>Driver Dashboard</h1>
+        <p>Manage your rides and grow your earnings with Wimark.</p>
+      </div>
+
+      <div class="online-control">
+        <span id="onlineText">You're Offline</span>
+
+        <label class="switch">
+          <input type="checkbox" id="onlineToggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="stats">
+
+      <div class="stat-card">
+        <p>Total Trips</p>
+        <h2 id="totalTrips">0</h2>
+      </div>
+
+      <div class="stat-card">
+        <p>Completed Trips</p>
+        <h2 id="completedTrips">0</h2>
+      </div>
+
+      <div class="stat-card" id="earnings">
+        <p>Total Earnings</p>
+        <h2 id="totalEarnings">₦0</h2>
+      </div>
+
+      <div class="stat-card">
+        <p>Available Requests</p>
+        <h2 id="availableRequests">0</h2>
+      </div>
+
+    </section>
+
+    <div class="content-grid">
+
+      <section>
+
+        <div class="card" id="requests">
+          <h2>Available Ride Requests</h2>
+
+          <div id="message" class="message"></div>
+
+          <div id="requestList">
+            <p class="empty">
+              No ride requests are available right now.
+              Switch online to become available for passengers.
+            </p>
+          </div>
+        </div>
+
+        <div class="card" id="history">
+          <h2>Trip History</h2>
+          <div id="tripHistory">
+            <p class="empty">Your completed trips will appear here.</p>
+          </div>
+        </div>
+
+      </section>
+
+      <section>
+
+        <div class="card" id="activeTrip">
+          <h2>My Active Trip</h2>
+
+          <div id="activeTripContent">
+            <p class="empty">You currently have no active trip.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Driver Information</h2>
+
+          <div class="trip-info">
+            <p><strong>Name:</strong> Wimark Driver</p>
+            <p><strong>Account:</strong> Driver</p>
+            <p><strong>Approval Status:</strong>
+              <span class="status">Demo Account</span>
+            </p>
+            <p><strong>Availability:</strong>
+              <span id="availabilityLabel">Offline</span>
+            </p>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+</div>
+
+<footer>
+  © 2026 Wimark Logistics. Move Smarter. Travel Better.
+</footer>
+
+<script>
+
+// DEMO DATA
+// Real requests will come from the backend later.
+
+let requests = [
+  {
+    id:1,
+    passenger:"Passenger A",
+    pickup:"Challenge, Ibadan",
+    destination:"UI, Ibadan",
+    vehicle:"Economy",
+    passengers:1,
+    fare:3500,
+    status:"Available",
+    driverOffer:null
+  },
+  {
+    id:2,
+    passenger:"Passenger B",
+    pickup:"Moniya, Ibadan",
+    destination:"Ologuneru, Ibadan",
+    vehicle:"Comfort",
+    passengers:2,
+    fare:5000,
+    status:"Available",
+    driverOffer:null
+  },
+  {
+    id:3,
+    passenger:"Passenger C",
+    pickup:"Ring Road, Ibadan",
+    destination:"Bodija, Ibadan",
+    vehicle:"SUV",
+    passengers:3,
+    fare:4500,
+    status:"Available",
+    driverOffer:null
+  }
+];
+
+let activeTrip = null;
+let history = [];
+let earnings = 0;
+let completedTrips = 0;
+let online = false;
+
+const requestList = document.getElementById("requestList");
+const onlineToggle = document.getElementById("onlineToggle");
+
+function showMessage(message) {
+  const box = document.getElementById("message");
+  box.textContent = message;
+  box.style.display = "block";
+}
+
+function updateDashboard() {
+
+  document.getElementById("totalTrips").textContent =
+    history.length + (activeTrip ? 1 : 0);
+
+  document.getElementById("completedTrips").textContent =
+    completedTrips;
+
+  document.getElementById("totalEarnings").textContent =
+    "₦" + earnings.toLocaleString();
+
+  document.getElementById("availableRequests").textContent =
+    online
+    ? requests.filter(r => r.status === "Available").length
+    : 0;
+
+  document.getElementById("onlineText").textContent =
+    online ? "You're Online" : "You're Offline";
+
+  document.getElementById("availabilityLabel").textContent =
+    online ? "Online" : "Offline";
+
+  renderRequests();
+  renderActiveTrip();
+  renderHistory();
+}
+
+// ONLINE / OFFLINE
+onlineToggle.addEventListener("change", function() {
+
+  online = this.checked;
+
+  if (!online && activeTrip) {
+    this.checked = true;
+    online = true;
+    alert("Complete your active trip before going offline.");
+    return;
+  }
+
+  showMessage(
+    online
+      ? "You are now online. You can receive ride requests."
+      : "You are now offline."
+  );
+
+  updateDashboard();
+});
+
+// SHOW REQUESTS
+function renderRequests() {
+
+  if (!online) {
+    requestList.innerHTML =
+      '<p class="empty">You are offline. Switch online to receive ride requests.</p>';
+    return;
+  }
+
+  const available = requests.filter(
+    r => r.status === "Available"
+  );
+
+  if (available.length === 0) {
+    requestList.innerHTML =
+      '<p class="empty">No available ride requests at the moment.</p>';
+    return;
+  }
+
+  requestList.innerHTML = available.map(ride => `
+
+    <div class="request-card">
+
+      <h3>${ride.passenger}</h3>
+
+      <p><strong>Pickup:</strong> ${ride.pickup}</p>
+      <p><strong>Destination:</strong> ${ride.destination}</p>
+      <p><strong>Vehicle:</strong> ${ride.vehicle}</p>
+      <p><strong>Passengers:</strong> ${ride.passengers}</p>
+
+      <div class="request-fare">
+        ₦${ride.fare.toLocaleString()}
+      </div>
+
+      <span class="status">Passenger's Offer</span>
+
+      <div class="request-actions">
+
+        <button class="btn accept-btn"
+          onclick="acceptRide(${ride.id})">
+          Accept Fare
+        </button>
+
+        <button class="btn offer-btn"
+          onclick="toggleOffer(${ride.id})">
+          Make Counter Offer
+        </button>
+
+      </div>
+
+      <div class="offer-input" id="offer-${ride.id}">
+
+        <input type="number"
+          id="amount-${ride.id}"
+          placeholder="Enter your proposed fare"
+          min="100">
+
+        <button class="btn offer-btn"
+          onclick="submitOffer(${ride.id})">
+          Send Offer
+        </button>
+
+      </div>
+
+    </div>
+
+  `).join("");
+}
+
+// ACCEPT REQUEST
+function acceptRide(id) {
+
+  if (activeTrip) {
+    alert("Complete your current trip before accepting another.");
+    return;
+  }
+
+  const ride = requests.find(r => r.id === id);
+
+  if (!ride || ride.status !== "Available") return;
+
+  ride.status = "Accepted";
+  activeTrip = {
+    ...ride,
+    agreedFare:ride.fare,
+    tripStatus:"Accepted"
+  };
+
+  showMessage("You accepted the passenger's fare.");
+  updateDashboard();
+}
+
+// COUNTER OFFER
+function toggleOffer(id) {
+
+  const box = document.getElementById("offer-" + id);
+
+  box.style.display =
+    box.style.display === "block" ? "none" : "block";
+}
+
+function submitOffer(id) {
+
+  const ride = requests.find(r => r.id === id);
+  const amount = Number(
+    document.getElementById("amount-" + id).value
+  );
+
+  if (!ride || !Number.isFinite(amount) || amount < 100) {
+    alert("Enter a valid fare of at least ₦100.");
+    return;
+  }
+
+  ride.driverOffer = amount;
+  ride.status = "Offer Sent";
+
+  showMessage(
+    "Your counter offer of ₦" +
+    amount.toLocaleString() +
+    " has been recorded in this demo."
+  );
+
+  updateDashboard();
+}
+
+// ACTIVE TRIP
+function renderActiveTrip() {
+
+  const box = document.getElementById("activeTripContent");
+
+  if (!activeTrip) {
+    box.innerHTML =
+      '<p class="empty">You currently have no active trip.</p>';
+    return;
+  }
+
+  box.innerHTML = `
+
+    <div class="trip-info">
+
+      <p><strong>Passenger:</strong> ${activeTrip.passenger}</p>
+      <p><strong>Pickup:</strong> ${activeTrip.pickup}</p>
+      <p><strong>Destination:</strong> ${activeTrip.destination}</p>
+      <p><strong>Vehicle:</strong> ${activeTrip.vehicle}</p>
+
+      <div class="trip-fare">
+        ₦${activeTrip.agreedFare.toLocaleString()}
+      </div>
+
+      <span class="status">${activeTrip.tripStatus}</span>
+
+      <br><br>
+
+      ${
+        activeTrip.tripStatus === "Accepted"
+        ? `<button class="btn accept-btn"
+             onclick="startTrip()">
+             Start Trip
+           </button>`
+        : `<button class="btn accept-btn"
+             onclick="completeTrip()">
+             Complete Trip
+           </button>`
+      }
+
+    </div>
+
+  `;
+}
+
+function startTrip() {
+
+  if (!activeTrip || activeTrip.tripStatus !== "Accepted") return;
+
+  activeTrip.tripStatus = "In Progress";
+
+  showMessage("Trip started in this demo.");
+  updateDashboard();
+}
+
+function completeTrip() {
+
+  if (!activeTrip || activeTrip.tripStatus !== "In Progress") return;
+
+  const completed = {
+    ...activeTrip,
+    status:"Completed"
+  };
+
+  history.unshift(completed);
+  completedTrips++;
+  earnings += completed.agreedFare;
+
+  requests = requests.filter(r => r.id !== completed.id);
+
+  activeTrip = null;
+
+  showMessage("Trip completed successfully in this demo.");
+  updateDashboard();
+}
+
+// HISTORY
+function renderHistory() {
+
+  const box = document.getElementById("tripHistory");
+
+  if (history.length === 0) {
+    box.innerHTML =
+      '<p class="empty">Your completed trips will appear here.</p>';
+    return;
+  }
+
+  box.innerHTML = history.map(ride => `
+
+    <div class="request-card">
+      <h3>${ride.pickup} → ${ride.destination}</h3>
+      <p>Passenger: ${ride.passenger}</p>
+      <p class="request-fare">
+        ₦${ride.agreedFare.toLocaleString()}
+      </p>
+      <span class="status">Completed</span>
+    </div>
+
+  `).join("");
+}
+
+function logout() {
+  // Connect this to backend authentication later.
+}
+
+updateDashboard();
+
+</script>
+
+</body>
+</html>

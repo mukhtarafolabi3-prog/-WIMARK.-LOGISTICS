@@ -1,0 +1,562 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Driver Registration | Wimark Logistics</title>
+
+  <style>
+    :root {
+      --navy: #101c35;
+      --gold: #f2a900;
+      --white: #ffffff;
+      --light: #f4f6fa;
+      --text: #263247;
+      --muted: #788398;
+      --border: #dfe4ed;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: var(--light);
+      color: var(--text);
+    }
+
+    header {
+      background: var(--navy);
+      padding: 20px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+      color: var(--white);
+      font-size: 25px;
+      font-weight: bold;
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    header a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 18px;
+    }
+
+    .intro {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .intro h1 {
+      color: var(--navy);
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .intro p {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .form-card {
+      background: var(--white);
+      padding: 35px;
+      border-radius: 12px;
+      box-shadow: 0 5px 25px rgba(16, 28, 53, 0.07);
+    }
+
+    .section-title {
+      color: var(--navy);
+      font-size: 19px;
+      margin: 30px 0 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .section-title:first-child {
+      margin-top: 0;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: var(--navy);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 14px;
+      outline: none;
+      background: white;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--gold);
+    }
+
+    input[type="file"] {
+      background: var(--light);
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .preview {
+      max-width: 120px;
+      max-height: 120px;
+      margin-top: 10px;
+      border-radius: 8px;
+      display: none;
+      object-fit: cover;
+    }
+
+    .password-wrapper {
+      position: relative;
+    }
+
+    .password-wrapper input {
+      padding-right: 65px;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: none;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .agreement {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin: 25px 0;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .agreement input {
+      width: auto;
+      margin-top: 4px;
+    }
+
+    .agreement a {
+      color: var(--navy);
+      font-weight: bold;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 15px;
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .submit-btn:hover {
+      background: #d99800;
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 14px;
+    }
+
+    .login-link a {
+      color: var(--navy);
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .notice {
+      background: #fff8e5;
+      border-left: 4px solid var(--gold);
+      padding: 13px;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-top: 20px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media(max-width: 650px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-group.full {
+        grid-column: auto;
+      }
+
+      .form-card {
+        padding: 22px;
+      }
+
+      .intro h1 {
+        font-size: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">WIMARK <span>LOGISTICS</span></div>
+  <a href="index.html">← Back to Home</a>
+</header>
+
+<main class="container">
+
+  <div class="intro">
+    <h1>Become a Wimark Driver</h1>
+    <p>Register as a driver and join our growing transportation network.</p>
+  </div>
+
+  <div class="form-card">
+
+    <form id="driverForm">
+
+      <h2 class="section-title">1. Personal Information</h2>
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="fullname">Full Name *</label>
+          <input type="text" id="fullname" name="fullname" required>
+        </div>
+
+        <div class="form-group">
+          <label for="dob">Date of Birth *</label>
+          <input type="date" id="dob" name="dob" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number *</label>
+          <input type="tel" id="phone" name="phone"
+                 placeholder="e.g. 08012345678"
+                 pattern="0[0-9]{10}" required>
+        </div>
+
+        <div class="form-group">
+          <label for="state">State *</label>
+          <select id="state" name="state" required>
+            <option value="">Select State</option>
+            <option>Lagos</option>
+            <option>Oyo</option>
+            <option>Ogun</option>
+            <option>Osun</option>
+            <option>Kwara</option>
+            <option>Abuja FCT</option>
+            <option>Ondo</option>
+            <option>Ekiti</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="city">City / Area *</label>
+          <input type="text" id="city" name="city" required>
+        </div>
+
+        <div class="form-group">
+          <label for="address">Residential Address *</label>
+          <input type="text" id="address" name="address" required>
+        </div>
+
+        <div class="form-group">
+          <label for="profilePhoto">Profile Photograph *</label>
+          <input type="file" id="profilePhoto" accept="image/*" required>
+          <img id="photoPreview" class="preview" alt="Profile preview">
+        </div>
+
+      </div>
+
+      <h2 class="section-title">2. Account Security</h2>
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="password">Create Password *</label>
+          <div class="password-wrapper">
+            <input type="password" id="password" minlength="8" required>
+            <button type="button" class="toggle-password"
+                    onclick="togglePassword('password', this)">Show</button>
+          </div>
+          <span class="hint">Minimum 8 characters.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password *</label>
+          <div class="password-wrapper">
+            <input type="password" id="confirmPassword" required>
+            <button type="button" class="toggle-password"
+                    onclick="togglePassword('confirmPassword', this)">Show</button>
+          </div>
+        </div>
+
+      </div>
+
+      <h2 class="section-title">3. Vehicle Information</h2>
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="vehicleType">Vehicle Type *</label>
+          <select id="vehicleType" name="vehicleType" required>
+            <option value="">Select Vehicle</option>
+            <option value="Car">Car</option>
+            <option value="SUV">SUV</option>
+            <option value="Motorcycle">Motorcycle</option>
+            <option value="Tricycle">Tricycle</option>
+            <option value="Van">Van</option>
+            <option value="Pickup">Pickup</option>
+            <option value="Truck">Truck</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="vehicleMake">Vehicle Make *</label>
+          <input type="text" id="vehicleMake" name="vehicleMake"
+                 placeholder="e.g. Toyota" required>
+        </div>
+
+        <div class="form-group">
+          <label for="vehicleModel">Vehicle Model *</label>
+          <input type="text" id="vehicleModel" name="vehicleModel"
+                 placeholder="e.g. Corolla" required>
+        </div>
+
+        <div class="form-group">
+          <label for="vehicleYear">Year of Manufacture *</label>
+          <input type="number" id="vehicleYear" name="vehicleYear"
+                 min="1990" required>
+        </div>
+
+        <div class="form-group">
+          <label for="vehicleColour">Vehicle Colour *</label>
+          <input type="text" id="vehicleColour" name="vehicleColour" required>
+        </div>
+
+        <div class="form-group">
+          <label for="plateNumber">Registration Plate Number *</label>
+          <input type="text" id="plateNumber" name="plateNumber"
+                 placeholder="e.g. ABC-123XY" required>
+        </div>
+
+      </div>
+
+      <h2 class="section-title">4. Driver's Licence</h2>
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="licenceNumber">Licence Number *</label>
+          <input type="text" id="licenceNumber" name="licenceNumber" required>
+        </div>
+
+        <div class="form-group">
+          <label for="licenceExpiry">Licence Expiry Date *</label>
+          <input type="date" id="licenceExpiry" name="licenceExpiry" required>
+        </div>
+
+        <div class="form-group full">
+          <label for="licenceDocument">Upload Driver's Licence *</label>
+          <input type="file" id="licenceDocument"
+                 accept=".jpg,.jpeg,.png,.pdf" required>
+          <span class="hint">Accepted formats: JPG, PNG or PDF.</span>
+        </div>
+
+      </div>
+
+      <h2 class="section-title">5. Vehicle Documents</h2>
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="vehicleDocument">Vehicle Registration Document *</label>
+          <input type="file" id="vehicleDocument"
+                 accept=".jpg,.jpeg,.png,.pdf" required>
+        </div>
+
+        <div class="form-group">
+          <label for="insuranceDocument">Vehicle Insurance Document *</label>
+          <input type="file" id="insuranceDocument"
+                 accept=".jpg,.jpeg,.png,.pdf" required>
+        </div>
+
+        <div class="form-group full">
+          <label for="roadWorthiness">Roadworthiness Certificate *</label>
+          <input type="file" id="roadWorthiness"
+                 accept=".jpg,.jpeg,.png,.pdf" required>
+        </div>
+
+      </div>
+
+      <div class="agreement">
+        <input type="checkbox" id="terms" required>
+        <label for="terms">
+          I confirm that the information provided is accurate and that I agree
+          to Wimark Logistics' <a href="#">Terms and Conditions</a>.
+        </label>
+      </div>
+
+      <div class="notice">
+        Your registration details and documents will need to be reviewed
+        before you can start accepting rides. This demo page does not yet
+        submit or upload information to a server.
+      </div>
+
+      <button type="submit" class="submit-btn">
+        Submit Driver Registration
+      </button>
+
+      <div class="login-link">
+        Already registered? <a href="login.html">Login here</a>
+      </div>
+
+    </form>
+  </div>
+</main>
+
+<footer>
+  © 2026 Wimark Logistics. Move Smarter. Travel Better.
+</footer>
+
+<script>
+  function togglePassword(id, button) {
+    const field = document.getElementById(id);
+
+    if (field.type === "password") {
+      field.type = "text";
+      button.textContent = "Hide";
+    } else {
+      field.type = "password";
+      button.textContent = "Show";
+    }
+  }
+
+  // Profile photo preview
+  document.getElementById("profilePhoto").addEventListener("change", function() {
+    const file = this.files[0];
+    const preview = document.getElementById("photoPreview");
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      alert("Please select an image file.");
+      this.value = "";
+      preview.style.display = "none";
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      alert("Profile photo must not exceed 5MB.");
+      this.value = "";
+      preview.style.display = "none";
+      return;
+    }
+
+    preview.src = URL.createObjectURL(file);
+    preview.style.display = "block";
+  });
+
+  // Set date limits
+  const today = new Date().toISOString().split("T")[0];
+  document.getElementById("dob").max = today;
+  document.getElementById("licenceExpiry").min = today;
+  document.getElementById("vehicleYear").max = new Date().getFullYear();
+
+  // Registration form validation
+  document.getElementById("driverForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+    const dob = document.getElementById("dob").value;
+    const expiry = document.getElementById("licenceExpiry").value;
+
+    if (password !== confirmPassword) {
+      alert("Passwords do not match.");
+      return;
+    }
+
+    if (new Date(dob) >= new Date(today)) {
+      alert("Please enter a valid date of birth.");
+      return;
+    }
+
+    if (new Date(expiry) <= new Date(today)) {
+      alert("Your driver's licence must not be expired.");
+      return;
+    }
+
+    alert(
+      "Your form has passed the basic frontend checks. " +
+      "Backend integration is required to submit your registration."
+    );
+  });
+</script>
+
+</body>
+</html>

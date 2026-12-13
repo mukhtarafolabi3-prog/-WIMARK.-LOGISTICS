@@ -1,0 +1,960 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wimark Logistics | Move Smarter. Travel Better.</title>
+<meta name="description" content="Book affordable rides, connect with verified drivers and enjoy reliable transportation with Wimark Logistics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'DM Sans', sans-serif;
+}
+
+:root {
+    --navy: #101c35;
+    --gold: #f2a900;
+    --light: #f7f8fa;
+    --text: #242b38;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: white;
+    color: var(--text);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* NAVIGATION */
+
+header {
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+}
+
+.navbar {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--navy);
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.logo small {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: #777;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.nav-links a {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.nav-btn {
+    background: var(--gold);
+    padding: 12px 22px;
+    border-radius: 7px;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    font-size: 28px;
+    color: var(--navy);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    background:
+    linear-gradient(90deg, rgba(10,23,44,.96), rgba(10,23,44,.68)),
+    url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1800&q=85');
+    background-position: center;
+    background-size: cover;
+    color: white;
+}
+
+.hero-content {
+    max-width: 650px;
+    padding: 90px 0;
+}
+
+.hero-tag {
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 66px);
+    line-height: 1.12;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #e0e5ee;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 26px;
+    border-radius: 7px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+.btn-gold:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    border: 1px solid white;
+    color: white;
+}
+
+.btn-outline:hover {
+    background: white;
+    color: var(--navy);
+}
+
+/* QUICK FEATURES */
+
+.quick-info {
+    background: var(--navy);
+    color: white;
+    padding: 25px 0;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    text-align: center;
+}
+
+.info-item h3 {
+    color: var(--gold);
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.info-item p {
+    font-size: 13px;
+    color: #d5dbe6;
+}
+
+/* SECTION GENERAL */
+
+section {
+    padding: 85px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading span {
+    color: #d18e00;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: 34px;
+    color: var(--navy);
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: #707783;
+    max-width: 600px;
+    margin: auto;
+    line-height: 1.7;
+}
+
+/* SERVICES */
+
+.services {
+    background: var(--light);
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.service-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px rgba(0,0,0,.05);
+    transition: .3s;
+}
+
+.service-card:hover {
+    transform: translateY(-7px);
+}
+
+.service-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.service-content {
+    padding: 25px;
+}
+
+.service-content h3 {
+    color: var(--navy);
+    margin-bottom: 12px;
+}
+
+.service-content p {
+    color: #707783;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.service-content a {
+    color: #bd8300;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* HOW IT WORKS */
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.step {
+    text-align: center;
+    padding: 25px;
+}
+
+.step-number {
+    width: 65px;
+    height: 65px;
+    background: var(--gold);
+    color: var(--navy);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    font-weight: 800;
+    margin: auto auto 20px;
+}
+
+.step h3 {
+    color: var(--navy);
+    margin-bottom: 12px;
+}
+
+.step p {
+    color: #707783;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+/* WHY CHOOSE US */
+
+.why {
+    background: var(--navy);
+    color: white;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.why-image img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.why-content h2 {
+    font-size: 35px;
+    margin: 15px 0;
+}
+
+.why-content > p {
+    color: #d2d9e4;
+    line-height: 1.8;
+}
+
+.benefit {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.check {
+    background: var(--gold);
+    color: var(--navy);
+    min-width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+}
+
+.benefit h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.benefit p {
+    font-size: 13px;
+    color: #d2d9e4;
+    line-height: 1.6;
+}
+
+/* DRIVER SECTION */
+
+.driver {
+    background: var(--light);
+}
+
+.driver-box {
+    background: var(--gold);
+    border-radius: 15px;
+    padding: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.driver-box h2 {
+    color: var(--navy);
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.driver-box p {
+    color: #394354;
+    line-height: 1.7;
+    max-width: 600px;
+}
+
+.driver-box .btn {
+    background: var(--navy);
+    color: white;
+    white-space: nowrap;
+}
+
+/* CONTACT */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+}
+
+.contact-details h2 {
+    color: var(--navy);
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.contact-details p {
+    color: #707783;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.contact-form {
+    background: var(--light);
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    outline: none;
+    font-size: 14px;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--gold);
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.contact-form button {
+    background: var(--navy);
+    color: white;
+    width: 100%;
+    padding: 15px;
+    border-radius: 6px;
+    font-weight: 700;
+}
+
+/* FOOTER */
+
+footer {
+    background: #091326;
+    color: white;
+    padding: 55px 0 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 35px;
+    margin-bottom: 35px;
+}
+
+footer h3 {
+    margin-bottom: 18px;
+    color: var(--gold);
+}
+
+footer p, footer a {
+    font-size: 14px;
+    color: #c4cbd6;
+    line-height: 2;
+}
+
+footer a:hover {
+    color: var(--gold);
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+}
+
+.copyright {
+    border-top: 1px solid #29364b;
+    padding-top: 20px;
+    text-align: center;
+    color: #aab3c2;
+    font-size: 13px;
+}
+
+/* MOBILE */
+
+@media(max-width: 850px) {
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 25px;
+        gap: 22px;
+        box-shadow: 0 10px 15px rgba(0,0,0,.08);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .why-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .driver-box {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media(max-width: 600px) {
+    .info-grid,
+    .service-grid,
+    .steps,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 550px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .section-heading h2 {
+        font-size: 27px;
+    }
+
+    .why-image img {
+        height: 280px;
+    }
+
+    .driver-box {
+        padding: 30px 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container navbar">
+
+        <a href="#" class="logo">
+            WIMARK<span>.</span>
+            <small>LOGISTICS</small>
+        </a>
+
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#home" onclick="closeMenu()">Home</a>
+            <a href="#services" onclick="closeMenu()">Services</a>
+            <a href="#how-it-works" onclick="closeMenu()">How It Works</a>
+            <a href="#about" onclick="closeMenu()">About Us</a>
+            <a href="#contact" onclick="closeMenu()">Contact</a>
+            <a href="login.html" class="nav-btn">Sign In</a>
+        </nav>
+
+    </div>
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-content">
+
+            <div class="hero-tag">WELCOME TO WIMARK LOGISTICS</div>
+
+            <h1>
+                Your Journey,<br>
+                Your Price,<br>
+                <span>Your Choice.</span>
+            </h1>
+
+            <p>
+                Experience smarter transportation with Wimark Logistics.
+                Request a ride, negotiate your fare and travel with
+                confidence. We connect you with reliable drivers.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="register.html" class="btn btn-gold">
+                    Book a Ride →
+                </a>
+
+                <a href="#services" class="btn btn-outline">
+                    Explore Services
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- QUICK INFO -->
+
+<div class="quick-info">
+    <div class="container info-grid">
+
+        <div class="info-item">
+            <h3>Flexible Fares</h3>
+            <p>You propose your preferred price.</p>
+        </div>
+
+        <div class="info-item">
+            <h3>Reliable Drivers</h3>
+            <p>Connect with registered drivers.</p>
+        </div>
+
+        <div class="info-item">
+            <h3>Convenient Rides</h3>
+            <p>Travel with comfort and confidence.</p>
+        </div>
+
+    </div>
+</div>
+
+<!-- SERVICES -->
+
+<section class="services" id="services">
+    <div class="container">
+
+        <div class="section-heading">
+            <span>WHAT WE OFFER</span>
+            <h2>Our Services</h2>
+            <p>
+                Discover convenient transportation and logistics
+                solutions designed around your everyday needs.
+            </p>
+        </div>
+
+        <div class="service-grid">
+
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80" alt="Passenger transportation">
+                <div class="service-content">
+                    <h3>Ride Booking</h3>
+                    <p>
+                        Request a ride, propose your fare and connect
+                        with available drivers around you.
+                    </p>
+                    <a href="register.html">Book a ride →</a>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=800&q=80" alt="Parcel delivery truck">
+                <div class="service-content">
+                    <h3>Parcel Delivery</h3>
+                    <p>
+                        Send packages and important items through
+                        convenient delivery services.
+                    </p>
+                    <a href="register.html">Get started →</a>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80" alt="Logistics and commercial delivery">
+                <div class="service-content">
+                    <h3>Business Logistics</h3>
+                    <p>
+                        Transportation and delivery support for
+                        businesses and organisations.
+                    </p>
+                    <a href="#contact">Contact us →</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+
+<section id="how-it-works">
+    <div class="container">
+
+        <div class="section-heading">
+            <span>SIMPLE AND CONVENIENT</span>
+            <h2>How Wimark Works</h2>
+            <p>Getting to your destination is simple with three easy steps.</p>
+        </div>
+
+        <div class="steps">
+
+            <div class="step">
+                <div class="step-number">01</div>
+                <h3>Request a Ride</h3>
+                <p>
+                    Enter your pickup location and destination
+                    to request your preferred ride.
+                </p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">02</div>
+                <h3>Agree on a Fare</h3>
+                <p>
+                    Propose your price and receive offers
+                    from available drivers.
+                </p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">03</div>
+                <h3>Enjoy Your Journey</h3>
+                <p>
+                    Select your preferred driver and
+                    enjoy your trip.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+
+<section class="why" id="about">
+    <div class="container why-grid">
+
+        <div class="why-image">
+            <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1000&q=85" alt="Wimark transportation">
+        </div>
+
+        <div class="why-content">
+            <span style="color:#f2a900;font-weight:800;letter-spacing:2px;">
+                ABOUT WIMARK
+            </span>
+
+            <h2>Moving People and Businesses Forward.</h2>
+
+            <p>
+                Wimark Logistics is built around making transportation
+                and delivery easier, more flexible and more accessible.
+                Our goal is to connect customers with dependable
+                transportation solutions.
+            </p>
+
+            <div class="benefit">
+                <div class="check">✓</div>
+                <div>
+                    <h3>Flexible Pricing</h3>
+                    <p>Customers can propose fares and negotiate with drivers.</p>
+                </div>
+            </div>
+
+            <div class="benefit">
+                <div class="check">✓</div>
+                <div>
+                    <h3>Convenience</h3>
+                    <p>Request transportation without unnecessary stress.</p>
+                </div>
+            </div>
+
+            <div class="benefit">
+                <div class="check">✓</div>
+                <div>
+                    <h3>Customer Satisfaction</h3>
+                    <p>We aim to make every journey a better experience.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- DRIVER RECRUITMENT -->
+
+<section class="driver">
+    <div class="container">
+
+        <div class="driver-box">
+            <div>
+                <h2>Become a Wimark Driver</h2>
+                <p>
+                    Own a vehicle? Join the Wimark Logistics driver
+                    community, receive ride requests and grow your
+                    earnings through flexible transportation services.
+                </p>
+            </div>
+
+            <a href="driver-register.html" class="btn">
+                Register as a Driver →
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+    <div class="container contact-grid">
+
+        <div class="contact-details">
+            <span style="color:#bd8300;font-weight:800;letter-spacing:2px;">
+                GET IN TOUCH
+            </span>
+
+            <h2>Let's Talk</h2>
+
+            <p>
+                Have questions about our services, driver registration
+                or business partnerships? Send us a message.
+            </p>
+
+            <p><strong>Company:</strong> Wimark Logistics</p>
+            <p><strong>Email:</strong> info@wimarklogistics.com</p>
+            <p><strong>Location:</strong> Nigeria</p>
+        </div>
+
+        <form class="contact-form" onsubmit="sendMessage(event)">
+
+            <input type="text" placeholder="Your Full Name" required>
+
+            <input type="email" placeholder="Email Address" required>
+
+            <input type="tel" placeholder="Phone Number">
+
+            <textarea placeholder="How can we help you?" required></textarea>
+
+            <button type="submit">Send Message</button>
+
+        </form>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div>
+                <h3>WIMARK LOGISTICS</h3>
+                <p>
+                    Move Smarter. Travel Better.
+                    Connecting people and businesses
+                    through smarter transportation solutions.
+                </p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <div class="footer-links">
+                    <a href="#home">Home</a>
+                    <a href="#about">About Us</a>
+                    <a href="#services">Services</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </div>
+
+            <div>
+                <h3>Get Started</h3>
+                <div class="footer-links">
+                    <a href="register.html">Passenger Registration</a>
+                    <a href="driver-register.html">Become a Driver</a>
+                    <a href="login.html">Login</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © <span id="year"></span> Wimark Logistics.
+            All Rights Reserved.
+        </div>
+
+    </div>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("active");
+}
+
+function closeMenu() {
+    document.getElementById("navLinks").classList.remove("active");
+}
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+function sendMessage(event) {
+    event.preventDefault();
+    alert("Thank you for contacting Wimark Logistics. Contact form backend is not connected yet.");
+}
+</script>
+
+</body>
+</html>

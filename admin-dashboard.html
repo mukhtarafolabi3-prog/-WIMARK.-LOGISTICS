@@ -1,0 +1,874 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | Wimark Logistics</title>
+
+<style>
+:root {
+  --navy:#101c35;
+  --gold:#f2a900;
+  --white:#fff;
+  --light:#f4f6fa;
+  --text:#263247;
+  --muted:#788398;
+  --border:#e1e5ed;
+  --green:#16834a;
+  --red:#d93636;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
+body {
+  background:var(--light);
+  color:var(--text);
+}
+
+header {
+  background:var(--navy);
+  padding:18px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:white;
+}
+
+.logo {
+  font-size:23px;
+  font-weight:bold;
+}
+
+.logo span {
+  color:var(--gold);
+}
+
+.header-right {
+  display:flex;
+  gap:15px;
+  align-items:center;
+}
+
+.header-right a {
+  color:white;
+  text-decoration:none;
+  font-size:14px;
+}
+
+.logout {
+  background:var(--gold);
+  color:var(--navy)!important;
+  padding:10px 16px;
+  border-radius:5px;
+  font-weight:bold;
+}
+
+.layout {
+  display:grid;
+  grid-template-columns:235px 1fr;
+  min-height:calc(100vh - 65px);
+}
+
+.sidebar {
+  background:white;
+  padding:25px 15px;
+  border-right:1px solid var(--border);
+}
+
+.sidebar h3 {
+  color:var(--navy);
+  padding:0 12px 20px;
+}
+
+.sidebar a {
+  display:block;
+  padding:14px 12px;
+  margin-bottom:7px;
+  text-decoration:none;
+  color:var(--text);
+  border-radius:6px;
+  font-size:14px;
+}
+
+.sidebar a.active,
+.sidebar a:hover {
+  background:#fff4d5;
+  color:var(--navy);
+  font-weight:bold;
+}
+
+main {
+  padding:30px;
+  width:100%;
+  max-width:1400px;
+  margin:auto;
+}
+
+.welcome {
+  margin-bottom:25px;
+}
+
+.welcome h1 {
+  color:var(--navy);
+  font-size:27px;
+  margin-bottom:8px;
+}
+
+.welcome p {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:17px;
+  margin-bottom:25px;
+}
+
+.stat-card {
+  background:white;
+  padding:21px;
+  border-radius:9px;
+  box-shadow:0 3px 12px rgba(0,0,0,.03);
+}
+
+.stat-card p {
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:12px;
+}
+
+.stat-card h2 {
+  color:var(--navy);
+  font-size:25px;
+}
+
+.card {
+  background:white;
+  padding:24px;
+  border-radius:10px;
+  margin-bottom:22px;
+  box-shadow:0 3px 12px rgba(0,0,0,.03);
+}
+
+.card h2 {
+  color:var(--navy);
+  font-size:19px;
+  margin-bottom:20px;
+}
+
+.table-container {
+  overflow-x:auto;
+}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  min-width:650px;
+}
+
+th,td {
+  text-align:left;
+  padding:14px 12px;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+}
+
+th {
+  background:#f8f9fc;
+  color:var(--navy);
+}
+
+.status {
+  padding:6px 10px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:bold;
+  display:inline-block;
+}
+
+.pending {
+  background:#fff4d5;
+  color:#8a6100;
+}
+
+.approved {
+  background:#e2f7e9;
+  color:var(--green);
+}
+
+.rejected {
+  background:#ffe5e5;
+  color:var(--red);
+}
+
+.action-btn {
+  border:none;
+  padding:8px 11px;
+  border-radius:5px;
+  cursor:pointer;
+  font-size:12px;
+  font-weight:bold;
+  margin:2px;
+}
+
+.approve-btn {
+  background:var(--green);
+  color:white;
+}
+
+.reject-btn {
+  background:#ffe5e5;
+  color:var(--red);
+}
+
+.view-btn {
+  background:var(--navy);
+  color:white;
+}
+
+.search-box {
+  width:100%;
+  max-width:300px;
+  padding:11px;
+  border:1px solid var(--border);
+  border-radius:5px;
+  margin-bottom:15px;
+}
+
+.tabs {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:18px;
+}
+
+.tab-btn {
+  border:1px solid var(--border);
+  background:white;
+  padding:10px 15px;
+  border-radius:5px;
+  cursor:pointer;
+  color:var(--navy);
+}
+
+.tab-btn.active {
+  background:var(--navy);
+  color:white;
+}
+
+.message {
+  display:none;
+  background:#e2f7e9;
+  color:var(--green);
+  padding:12px;
+  margin-bottom:15px;
+  border-radius:5px;
+  font-size:13px;
+}
+
+.empty {
+  color:var(--muted);
+  font-size:13px;
+  padding:15px 0;
+}
+
+footer {
+  text-align:center;
+  padding:22px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+@media(max-width:1000px) {
+  .stats {
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:750px) {
+  .layout {
+    grid-template-columns:1fr;
+  }
+
+  .sidebar {
+    display:flex;
+    overflow-x:auto;
+    padding:10px;
+  }
+
+  .sidebar h3 {
+    display:none;
+  }
+
+  .sidebar a {
+    white-space:nowrap;
+    margin:0 5px;
+  }
+}
+
+@media(max-width:550px) {
+  main {
+    padding:18px 12px;
+  }
+
+  .stats {
+    gap:10px;
+  }
+
+  .stat-card {
+    padding:15px;
+  }
+
+  .stat-card h2 {
+    font-size:20px;
+  }
+
+  .card {
+    padding:16px;
+  }
+
+  .welcome h1 {
+    font-size:23px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">WIMARK <span>LOGISTICS</span></div>
+
+  <div class="header-right">
+    <span>Administrator</span>
+    <a href="login.html" class="logout" onclick="logout()">Logout</a>
+  </div>
+</header>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <h3>ADMIN PANEL</h3>
+    <a href="#overview" class="active">Dashboard</a>
+    <a href="#drivers">Manage Drivers</a>
+    <a href="#passengers">Manage Passengers</a>
+    <a href="#rides">Ride Requests</a>
+    <a href="#payments">Payments</a>
+  </aside>
+
+  <main>
+
+    <section class="welcome" id="overview">
+      <h1>Admin Dashboard</h1>
+      <p>Monitor and manage Wimark Logistics operations.</p>
+    </section>
+
+    <section class="stats">
+
+      <div class="stat-card">
+        <p>Total Passengers</p>
+        <h2 id="passengerCount">3</h2>
+      </div>
+
+      <div class="stat-card">
+        <p>Total Drivers</p>
+        <h2 id="driverCount">3</h2>
+      </div>
+
+      <div class="stat-card">
+        <p>Total Ride Requests</p>
+        <h2 id="rideCount">4</h2>
+      </div>
+
+      <div class="stat-card">
+        <p>Total Revenue</p>
+        <h2 id="revenue">₦0</h2>
+      </div>
+
+    </section>
+
+    <div class="card" id="drivers">
+      <h2>Driver Management</h2>
+
+      <div id="message" class="message"></div>
+
+      <input type="text" class="search-box"
+        id="driverSearch" placeholder="Search drivers...">
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Driver Name</th>
+              <th>Phone</th>
+              <th>Vehicle</th>
+              <th>Plate Number</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody id="driverTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" id="passengers">
+      <h2>Passenger Management</h2>
+
+      <input type="text" class="search-box"
+        id="passengerSearch" placeholder="Search passengers...">
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Passenger Name</th>
+              <th>Phone</th>
+              <th>Email</th>
+              <th>Account Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody id="passengerTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" id="rides">
+      <h2>Ride Management</h2>
+
+      <div class="tabs">
+        <button class="tab-btn active"
+          onclick="filterRides('All',this)">All</button>
+
+        <button class="tab-btn"
+          onclick="filterRides('Pending',this)">Pending</button>
+
+        <button class="tab-btn"
+          onclick="filterRides('Accepted',this)">Accepted</button>
+
+        <button class="tab-btn"
+          onclick="filterRides('Completed',this)">Completed</button>
+
+        <button class="tab-btn"
+          onclick="filterRides('Cancelled',this)">Cancelled</button>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Passenger</th>
+              <th>Pickup</th>
+              <th>Destination</th>
+              <th>Fare</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody id="rideTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" id="payments">
+      <h2>Payment Overview</h2>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Transaction ID</th>
+              <th>Passenger</th>
+              <th>Amount</th>
+              <th>Payment Method</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody id="paymentTable"></tbody>
+        </table>
+      </div>
+
+      <p class="empty">
+        Payment information shown here is demonstration data.
+      </p>
+    </div>
+
+  </main>
+</div>
+
+<footer>
+  © 2026 Wimark Logistics. Admin Management System.
+</footer>
+
+<script>
+
+// DEMONSTRATION DATA ONLY
+
+let drivers = [
+  {
+    id:1,
+    name:"Adebayo Johnson",
+    phone:"08012345678",
+    vehicle:"Toyota Corolla",
+    plate:"ABC-123XY",
+    status:"Pending"
+  },
+  {
+    id:2,
+    name:"Musa Ibrahim",
+    phone:"08123456789",
+    vehicle:"Honda Accord",
+    plate:"LAG-456AB",
+    status:"Approved"
+  },
+  {
+    id:3,
+    name:"Tunde Adewale",
+    phone:"09012345678",
+    vehicle:"Toyota Camry",
+    plate:"OYO-234CD",
+    status:"Pending"
+  }
+];
+
+let passengers = [
+  {
+    id:1,
+    name:"Chinedu Okafor",
+    phone:"08034567890",
+    email:"chinedu@example.com",
+    status:"Active"
+  },
+  {
+    id:2,
+    name:"Fatima Bello",
+    phone:"08145678901",
+    email:"fatima@example.com",
+    status:"Active"
+  },
+  {
+    id:3,
+    name:"David James",
+    phone:"09056789012",
+    email:"david@example.com",
+    status:"Active"
+  }
+];
+
+let rides = [
+  {
+    passenger:"Chinedu Okafor",
+    pickup:"Challenge",
+    destination:"UI",
+    fare:3500,
+    status:"Pending"
+  },
+  {
+    passenger:"Fatima Bello",
+    pickup:"Moniya",
+    destination:"Ologuneru",
+    fare:5000,
+    status:"Accepted"
+  },
+  {
+    passenger:"David James",
+    pickup:"Ring Road",
+    destination:"Bodija",
+    fare:2500,
+    status:"Completed"
+  },
+  {
+    passenger:"Chinedu Okafor",
+    pickup:"Dugbe",
+    destination:"Apata",
+    fare:3000,
+    status:"Cancelled"
+  }
+];
+
+let payments = [
+  {
+    id:"WMK001",
+    passenger:"David James",
+    amount:2500,
+    method:"Card",
+    status:"Paid"
+  },
+  {
+    id:"WMK002",
+    passenger:"Fatima Bello",
+    amount:5000,
+    method:"Cash",
+    status:"Pending"
+  }
+];
+
+let currentRideFilter = "All";
+
+function showMessage(message) {
+  const box = document.getElementById("message");
+  box.textContent = message;
+  box.style.display = "block";
+}
+
+function updateStats() {
+
+  document.getElementById("passengerCount").textContent =
+    passengers.length;
+
+  document.getElementById("driverCount").textContent =
+    drivers.length;
+
+  document.getElementById("rideCount").textContent =
+    rides.length;
+
+  const totalRevenue = payments
+    .filter(p => p.status === "Paid")
+    .reduce((sum,p) => sum + p.amount,0);
+
+  document.getElementById("revenue").textContent =
+    "₦" + totalRevenue.toLocaleString();
+}
+
+// DRIVER MANAGEMENT
+function renderDrivers(search = "") {
+
+  const filtered = drivers.filter(driver =>
+    driver.name.toLowerCase().includes(search.toLowerCase()) ||
+    driver.phone.includes(search)
+  );
+
+  document.getElementById("driverTable").innerHTML =
+    filtered.map(driver => `
+
+    <tr>
+      <td>${driver.name}</td>
+      <td>${driver.phone}</td>
+      <td>${driver.vehicle}</td>
+      <td>${driver.plate}</td>
+
+      <td>
+        <span class="status ${
+          driver.status === "Approved" ? "approved" :
+          driver.status === "Rejected" ? "rejected" : "pending"
+        }">${driver.status}</span>
+      </td>
+
+      <td>
+        ${
+          driver.status === "Pending"
+          ? `
+            <button class="action-btn approve-btn"
+              onclick="approveDriver(${driver.id})">Approve</button>
+
+            <button class="action-btn reject-btn"
+              onclick="rejectDriver(${driver.id})">Reject</button>
+          `
+          : `
+            <button class="action-btn view-btn"
+              onclick="viewDriver(${driver.id})">View</button>
+          `
+        }
+      </td>
+    </tr>
+
+  `).join("") || `
+    <tr><td colspan="6">No drivers found.</td></tr>
+  `;
+}
+
+function approveDriver(id) {
+
+  const driver = drivers.find(d => d.id === id);
+
+  if (!driver) return;
+
+  driver.status = "Approved";
+
+  showMessage(driver.name + " has been approved.");
+  renderDrivers(document.getElementById("driverSearch").value);
+}
+
+function rejectDriver(id) {
+
+  const driver = drivers.find(d => d.id === id);
+
+  if (!driver) return;
+
+  if (!confirm("Reject this driver registration?")) return;
+
+  driver.status = "Rejected";
+
+  showMessage(driver.name + " has been rejected.");
+  renderDrivers(document.getElementById("driverSearch").value);
+}
+
+function viewDriver(id) {
+
+  const driver = drivers.find(d => d.id === id);
+
+  if (driver) {
+    alert(
+      "Driver: " + driver.name +
+      "\nPhone: " + driver.phone +
+      "\nVehicle: " + driver.vehicle +
+      "\nPlate: " + driver.plate +
+      "\nStatus: " + driver.status
+    );
+  }
+}
+
+// PASSENGER MANAGEMENT
+function renderPassengers(search = "") {
+
+  const filtered = passengers.filter(p =>
+    p.name.toLowerCase().includes(search.toLowerCase()) ||
+    p.phone.includes(search) ||
+    p.email.toLowerCase().includes(search.toLowerCase())
+  );
+
+  document.getElementById("passengerTable").innerHTML =
+    filtered.map(p => `
+
+    <tr>
+      <td>${p.name}</td>
+      <td>${p.phone}</td>
+      <td>${p.email}</td>
+      <td><span class="status approved">${p.status}</span></td>
+
+      <td>
+        <button class="action-btn view-btn"
+          onclick="viewPassenger(${p.id})">View</button>
+
+        <button class="action-btn reject-btn"
+          onclick="togglePassenger(${p.id})">
+          ${p.status === "Active" ? "Suspend" : "Activate"}
+        </button>
+      </td>
+    </tr>
+
+  `).join("") || `
+    <tr><td colspan="5">No passengers found.</td></tr>
+  `;
+}
+
+function viewPassenger(id) {
+
+  const passenger = passengers.find(p => p.id === id);
+
+  if (passenger) {
+    alert(
+      "Name: " + passenger.name +
+      "\nPhone: " + passenger.phone +
+      "\nEmail: " + passenger.email +
+      "\nStatus: " + passenger.status
+    );
+  }
+}
+
+function togglePassenger(id) {
+
+  const passenger = passengers.find(p => p.id === id);
+
+  if (!passenger) return;
+
+  passenger.status =
+    passenger.status === "Active" ? "Suspended" : "Active";
+
+  showMessage(passenger.name + " account is now " + passenger.status + ".");
+  renderPassengers(document.getElementById("passengerSearch").value);
+}
+
+// RIDE MANAGEMENT
+function renderRides(filter = "All") {
+
+  const filtered = rides.filter(ride =>
+    filter === "All" || ride.status === filter
+  );
+
+  document.getElementById("rideTable").innerHTML =
+    filtered.map(ride => `
+
+    <tr>
+      <td>${ride.passenger}</td>
+      <td>${ride.pickup}</td>
+      <td>${ride.destination}</td>
+      <td>₦${ride.fare.toLocaleString()}</td>
+      <td><span class="status pending">${ride.status}</span></td>
+    </tr>
+
+  `).join("") || `
+    <tr><td colspan="5">No ride requests found.</td></tr>
+  `;
+}
+
+function filterRides(filter,button) {
+
+  currentRideFilter = filter;
+
+  document.querySelectorAll(".tab-btn").forEach(btn =>
+    btn.classList.remove("active")
+  );
+
+  button.classList.add("active");
+
+  renderRides(filter);
+}
+
+// PAYMENT MANAGEMENT
+function renderPayments() {
+
+  document.getElementById("paymentTable").innerHTML =
+    payments.map(payment => `
+
+    <tr>
+      <td>${payment.id}</td>
+      <td>${payment.passenger}</td>
+      <td>₦${payment.amount.toLocaleString()}</td>
+      <td>${payment.method}</td>
+      <td><span class="status ${
+        payment.status === "Paid" ? "approved" : "pending"
+      }">${payment.status}</span></td>
+    </tr>
+
+  `).join("");
+}
+
+// SEARCH
+document.getElementById("driverSearch")
+.addEventListener("input",function() {
+  renderDrivers(this.value);
+});
+
+document.getElementById("passengerSearch")
+.addEventListener("input",function() {
+  renderPassengers(this.value);
+});
+
+function logout() {
+  // Backend authentication will handle secure logout later.
+}
+
+// INITIALIZE
+updateStats();
+renderDrivers();
+renderPassengers();
+renderRides();
+renderPayments();
+
+</script>
+
+</body>
+</html>
