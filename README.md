@@ -1,6 +1,6 @@
-# WIMARK Logistics
+# WIMRAK Logistics
 
-WIMARK Logistics is a multi-page logistics and ride-hailing website.
+WIMRAK Logistics is a multi-page logistics and ride-hailing website.
 
 ## Pages
 

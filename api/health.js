@@ -6,7 +6,7 @@
 module.exports = (_request, response) => {
   response.status(200).json({
     status: "ok",
-    service: "wimark-logistics-api",
+    service: "wimrak-logistics-api",
     timestamp: new Date().toISOString(),
   });
 };
