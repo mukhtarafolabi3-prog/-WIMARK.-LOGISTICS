@@ -483,6 +483,7 @@
   © 2026 Wimrak Logistics. Move Smarter. Travel Better.
 </footer>
 
+<script src="api.js"></script>
 <script>
   function togglePassword(id, button) {
     const field = document.getElementById(id);
@@ -528,7 +529,7 @@
   document.getElementById("vehicleYear").max = new Date().getFullYear();
 
   // Registration form validation
-  document.getElementById("driverForm").addEventListener("submit", function(e) {
+  document.getElementById("driverForm").addEventListener("submit", async function(e) {
     e.preventDefault();
 
     const password = document.getElementById("password").value;
@@ -551,10 +552,30 @@
       return;
     }
 
-    alert(
-      "Your form has passed the basic frontend checks. " +
-      "Backend integration is required to submit your registration."
-    );
+    const submitButton = this.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
+
+    try {
+      await window.wimrakApi.request("/auth/register", {
+        method: "POST",
+        body: JSON.stringify({
+          full_name: document.getElementById("fullname").value.trim(),
+          email: document.getElementById("email").value.trim(),
+          phone: document.getElementById("phone").value.trim(),
+          password,
+          role: "driver"
+        })
+      });
+
+      alert(
+        "Your driver account was created. Document review is not yet connected."
+      );
+      this.reset();
+    } catch (error) {
+      alert(error.message);
+    } finally {
+      submitButton.disabled = false;
+    }
   });
 </script>
 

@@ -441,6 +441,7 @@ body {
 
 </div>
 
+<script src="api.js"></script>
 <script>
 
 function togglePassword(id, button) {
@@ -456,7 +457,7 @@ function togglePassword(id, button) {
     }
 }
 
-document.getElementById("registerForm").addEventListener("submit", function(e) {
+document.getElementById("registerForm").addEventListener("submit", async function(e) {
 
     e.preventDefault();
 
@@ -490,9 +491,35 @@ document.getElementById("registerForm").addEventListener("submit", function(e) {
         return;
     }
 
+    const submitButton = this.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
     message.style.color = "#198754";
-    message.textContent =
-        "Registration form validated! Backend connection is the next step.";
+    message.textContent = "Creating your account...";
+
+    try {
+        await window.wimrakApi.request("/auth/register", {
+            method: "POST",
+            body: JSON.stringify({
+                full_name: fullName,
+                email,
+                phone,
+                password,
+                role: "passenger"
+            })
+        });
+
+        message.textContent = "Account created successfully. Redirecting to sign in...";
+        this.reset();
+
+        setTimeout(() => {
+            window.location.href = "login.html";
+        }, 1200);
+    } catch (error) {
+        message.style.color = "#c62828";
+        message.textContent = error.message;
+    } finally {
+        submitButton.disabled = false;
+    }
 
 });
 
