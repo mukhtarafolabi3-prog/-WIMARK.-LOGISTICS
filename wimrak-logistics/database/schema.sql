@@ -226,3 +226,16 @@ CREATE TABLE IF NOT EXISTS admin_activity_logs (
         FOREIGN KEY (admin_id) REFERENCES users (id)
         ON DELETE CASCADE
 );
+
+CREATE TABLE IF NOT EXISTS contact_messages (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    full_name VARCHAR(150) NOT NULL,
+    email VARCHAR(255) NOT NULL,
+    phone VARCHAR(30) NULL,
+    message TEXT NOT NULL,
+    status ENUM('new', 'read', 'resolved') NOT NULL DEFAULT 'new',
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    KEY contact_messages_status_idx (status),
+    KEY contact_messages_created_idx (created_at)
+);

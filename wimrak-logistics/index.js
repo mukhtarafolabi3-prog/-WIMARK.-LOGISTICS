@@ -17,6 +17,7 @@ const locationRoutes = require('./routes/locationRoutes');
 const notificationRoutes = require('./routes/notificationRoutes');
 const paymentRoutes = require('./routes/paymentRoutes');
 const vehicleRoutes = require('./routes/vehicleRoutes');
+const contactRoutes = require('./routes/contactRoutes');
 const authMiddleware = require('./middleware/authMiddleware');
 
 const app = express();
@@ -45,6 +46,17 @@ const authLimiter = rateLimit({
     }
 });
 
+const contactLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 10,
+    standardHeaders: 'draft-8',
+    legacyHeaders: false,
+    message: {
+        success: false,
+        message: 'Too many messages. Please try again later.'
+    }
+});
+
 // Authentication routes
 app.use('/api/auth', authLimiter, authRoutes);
 app.use('/api/rides', rideRoutes);
@@ -54,6 +66,7 @@ app.use('/api/locations', locationRoutes);
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/payments', paymentRoutes);
 app.use('/api/vehicles', vehicleRoutes);
+app.use('/api/contact', contactLimiter, contactRoutes);
 
 // Home route
 app.get('/', (req, res) => {

@@ -14,5 +14,6 @@ router.patch('/vehicles/:vehicleId/verify', adminController.verifyVehicle);
 router.patch('/users/:userId/status', adminController.updateUserStatus);
 router.get('/rides', adminController.listRides);
 router.get('/payments', adminController.listPayments);
+router.get('/contact-messages', adminController.listContactMessages);
 
 module.exports = router;

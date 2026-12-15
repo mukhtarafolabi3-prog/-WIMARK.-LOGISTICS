@@ -252,3 +252,21 @@ exports.listPayments = async (req, res) => {
         });
     }
 };
+
+exports.listContactMessages = async (req, res) => {
+    try {
+        const [messages] = await db.execute(
+            `SELECT id, full_name, email, phone, message, status, created_at
+             FROM contact_messages
+             ORDER BY created_at DESC`
+        );
+
+        res.json({ success: true, messages });
+    } catch (error) {
+        console.error('Admin contact messages error:', error);
+        res.status(500).json({
+            success: false,
+            message: 'Unable to load contact messages.'
+        });
+    }
+};

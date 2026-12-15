@@ -876,17 +876,18 @@ footer a:hover {
             <p><strong>Location:</strong> Nigeria</p>
         </div>
 
-        <form class="contact-form" onsubmit="sendMessage(event)">
+        <form class="contact-form" id="contactForm" onsubmit="sendMessage(event)">
 
-            <input type="text" placeholder="Your Full Name" required>
+            <input type="text" id="contactName" placeholder="Your Full Name" required>
 
-            <input type="email" placeholder="Email Address" required>
+            <input type="email" id="contactEmail" placeholder="Email Address" required>
 
-            <input type="tel" placeholder="Phone Number">
+            <input type="tel" id="contactPhone" placeholder="Phone Number">
 
-            <textarea placeholder="How can we help you?" required></textarea>
+            <textarea id="contactMessage" placeholder="How can we help you?" required></textarea>
 
             <button type="submit">Send Message</button>
+            <p id="contactResult" style="margin-top:15px;"></p>
 
         </form>
 
@@ -938,6 +939,7 @@ footer a:hover {
     </div>
 </footer>
 
+<script src="api.js"></script>
 <script>
 function toggleMenu() {
     document.getElementById("navLinks").classList.toggle("active");
@@ -950,9 +952,34 @@ function closeMenu() {
 document.getElementById("year").textContent =
     new Date().getFullYear();
 
-function sendMessage(event) {
+async function sendMessage(event) {
     event.preventDefault();
-    alert("Thank you for contacting Wimrak Logistics. Contact form backend is not connected yet.");
+
+    const result = document.getElementById("contactResult");
+    const submitButton = event.currentTarget.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
+    result.style.color = "#198754";
+    result.textContent = "Sending...";
+
+    try {
+        const response = await window.wimrakApi.request("/contact", {
+            method: "POST",
+            body: JSON.stringify({
+                full_name: document.getElementById("contactName").value.trim(),
+                email: document.getElementById("contactEmail").value.trim(),
+                phone: document.getElementById("contactPhone").value.trim(),
+                message: document.getElementById("contactMessage").value.trim()
+            })
+        });
+
+        result.textContent = response.message;
+        event.currentTarget.reset();
+    } catch (error) {
+        result.style.color = "#c62828";
+        result.textContent = error.message;
+    } finally {
+        submitButton.disabled = false;
+    }
 }
 </script>
 
