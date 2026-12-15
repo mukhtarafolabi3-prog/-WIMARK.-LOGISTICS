@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin Dashboard | Wimrak Logistics</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
 <style>
 :root {
@@ -361,6 +362,7 @@ footer {
     <a href="#drivers">Manage Drivers</a>
     <a href="#passengers">Manage Passengers</a>
     <a href="#rides">Ride Requests</a>
+    <a href="#live-tracking">Live Tracking</a>
     <a href="#payments">Payments</a>
   </aside>
 
@@ -481,6 +483,13 @@ footer {
       </div>
     </div>
 
+    <div class="card" id="live-tracking">
+      <h2>Live Driver Tracking</h2>
+      <p class="empty">Active driver locations appear here in real time.</p>
+      <div id="adminMap" style="height:420px;margin-top:18px;border-radius:10px;"></div>
+      <div id="liveTrackingList"></div>
+    </div>
+
     <div class="card" id="payments">
       <h2>Payment Overview</h2>
 
@@ -501,7 +510,7 @@ footer {
       </div>
 
       <p class="empty">
-        Payment information shown here is demonstration data.
+        Payment records are loaded from the database.
       </p>
     </div>
 
@@ -512,363 +521,10 @@ footer {
   © 2026 Wimrak Logistics. Admin Management System.
 </footer>
 
-<script>
-
-// DEMONSTRATION DATA ONLY
-
-let drivers = [
-  {
-    id:1,
-    name:"Adebayo Johnson",
-    phone:"08012345678",
-    vehicle:"Toyota Corolla",
-    plate:"ABC-123XY",
-    status:"Pending"
-  },
-  {
-    id:2,
-    name:"Musa Ibrahim",
-    phone:"08123456789",
-    vehicle:"Honda Accord",
-    plate:"LAG-456AB",
-    status:"Approved"
-  },
-  {
-    id:3,
-    name:"Tunde Adewale",
-    phone:"09012345678",
-    vehicle:"Toyota Camry",
-    plate:"OYO-234CD",
-    status:"Pending"
-  }
-];
-
-let passengers = [
-  {
-    id:1,
-    name:"Chinedu Okafor",
-    phone:"08034567890",
-    email:"chinedu@example.com",
-    status:"Active"
-  },
-  {
-    id:2,
-    name:"Fatima Bello",
-    phone:"08145678901",
-    email:"fatima@example.com",
-    status:"Active"
-  },
-  {
-    id:3,
-    name:"David James",
-    phone:"09056789012",
-    email:"david@example.com",
-    status:"Active"
-  }
-];
-
-let rides = [
-  {
-    passenger:"Chinedu Okafor",
-    pickup:"Challenge",
-    destination:"UI",
-    fare:3500,
-    status:"Pending"
-  },
-  {
-    passenger:"Fatima Bello",
-    pickup:"Moniya",
-    destination:"Ologuneru",
-    fare:5000,
-    status:"Accepted"
-  },
-  {
-    passenger:"David James",
-    pickup:"Ring Road",
-    destination:"Bodija",
-    fare:2500,
-    status:"Completed"
-  },
-  {
-    passenger:"Chinedu Okafor",
-    pickup:"Dugbe",
-    destination:"Apata",
-    fare:3000,
-    status:"Cancelled"
-  }
-];
-
-let payments = [
-  {
-    id:"WMK001",
-    passenger:"David James",
-    amount:2500,
-    method:"Card",
-    status:"Paid"
-  },
-  {
-    id:"WMK002",
-    passenger:"Fatima Bello",
-    amount:5000,
-    method:"Cash",
-    status:"Pending"
-  }
-];
-
-let currentRideFilter = "All";
-
-function showMessage(message) {
-  const box = document.getElementById("message");
-  box.textContent = message;
-  box.style.display = "block";
-}
-
-function updateStats() {
-
-  document.getElementById("passengerCount").textContent =
-    passengers.length;
-
-  document.getElementById("driverCount").textContent =
-    drivers.length;
-
-  document.getElementById("rideCount").textContent =
-    rides.length;
-
-  const totalRevenue = payments
-    .filter(p => p.status === "Paid")
-    .reduce((sum,p) => sum + p.amount,0);
-
-  document.getElementById("revenue").textContent =
-    "₦" + totalRevenue.toLocaleString();
-}
-
-// DRIVER MANAGEMENT
-function renderDrivers(search = "") {
-
-  const filtered = drivers.filter(driver =>
-    driver.name.toLowerCase().includes(search.toLowerCase()) ||
-    driver.phone.includes(search)
-  );
-
-  document.getElementById("driverTable").innerHTML =
-    filtered.map(driver => `
-
-    <tr>
-      <td>${driver.name}</td>
-      <td>${driver.phone}</td>
-      <td>${driver.vehicle}</td>
-      <td>${driver.plate}</td>
-
-      <td>
-        <span class="status ${
-          driver.status === "Approved" ? "approved" :
-          driver.status === "Rejected" ? "rejected" : "pending"
-        }">${driver.status}</span>
-      </td>
-
-      <td>
-        ${
-          driver.status === "Pending"
-          ? `
-            <button class="action-btn approve-btn"
-              onclick="approveDriver(${driver.id})">Approve</button>
-
-            <button class="action-btn reject-btn"
-              onclick="rejectDriver(${driver.id})">Reject</button>
-          `
-          : `
-            <button class="action-btn view-btn"
-              onclick="viewDriver(${driver.id})">View</button>
-          `
-        }
-      </td>
-    </tr>
-
-  `).join("") || `
-    <tr><td colspan="6">No drivers found.</td></tr>
-  `;
-}
-
-function approveDriver(id) {
-
-  const driver = drivers.find(d => d.id === id);
-
-  if (!driver) return;
-
-  driver.status = "Approved";
-
-  showMessage(driver.name + " has been approved.");
-  renderDrivers(document.getElementById("driverSearch").value);
-}
-
-function rejectDriver(id) {
-
-  const driver = drivers.find(d => d.id === id);
-
-  if (!driver) return;
-
-  if (!confirm("Reject this driver registration?")) return;
-
-  driver.status = "Rejected";
-
-  showMessage(driver.name + " has been rejected.");
-  renderDrivers(document.getElementById("driverSearch").value);
-}
-
-function viewDriver(id) {
-
-  const driver = drivers.find(d => d.id === id);
-
-  if (driver) {
-    alert(
-      "Driver: " + driver.name +
-      "\nPhone: " + driver.phone +
-      "\nVehicle: " + driver.vehicle +
-      "\nPlate: " + driver.plate +
-      "\nStatus: " + driver.status
-    );
-  }
-}
-
-// PASSENGER MANAGEMENT
-function renderPassengers(search = "") {
-
-  const filtered = passengers.filter(p =>
-    p.name.toLowerCase().includes(search.toLowerCase()) ||
-    p.phone.includes(search) ||
-    p.email.toLowerCase().includes(search.toLowerCase())
-  );
-
-  document.getElementById("passengerTable").innerHTML =
-    filtered.map(p => `
-
-    <tr>
-      <td>${p.name}</td>
-      <td>${p.phone}</td>
-      <td>${p.email}</td>
-      <td><span class="status approved">${p.status}</span></td>
-
-      <td>
-        <button class="action-btn view-btn"
-          onclick="viewPassenger(${p.id})">View</button>
-
-        <button class="action-btn reject-btn"
-          onclick="togglePassenger(${p.id})">
-          ${p.status === "Active" ? "Suspend" : "Activate"}
-        </button>
-      </td>
-    </tr>
-
-  `).join("") || `
-    <tr><td colspan="5">No passengers found.</td></tr>
-  `;
-}
-
-function viewPassenger(id) {
-
-  const passenger = passengers.find(p => p.id === id);
-
-  if (passenger) {
-    alert(
-      "Name: " + passenger.name +
-      "\nPhone: " + passenger.phone +
-      "\nEmail: " + passenger.email +
-      "\nStatus: " + passenger.status
-    );
-  }
-}
-
-function togglePassenger(id) {
-
-  const passenger = passengers.find(p => p.id === id);
-
-  if (!passenger) return;
-
-  passenger.status =
-    passenger.status === "Active" ? "Suspended" : "Active";
-
-  showMessage(passenger.name + " account is now " + passenger.status + ".");
-  renderPassengers(document.getElementById("passengerSearch").value);
-}
-
-// RIDE MANAGEMENT
-function renderRides(filter = "All") {
-
-  const filtered = rides.filter(ride =>
-    filter === "All" || ride.status === filter
-  );
-
-  document.getElementById("rideTable").innerHTML =
-    filtered.map(ride => `
-
-    <tr>
-      <td>${ride.passenger}</td>
-      <td>${ride.pickup}</td>
-      <td>${ride.destination}</td>
-      <td>₦${ride.fare.toLocaleString()}</td>
-      <td><span class="status pending">${ride.status}</span></td>
-    </tr>
-
-  `).join("") || `
-    <tr><td colspan="5">No ride requests found.</td></tr>
-  `;
-}
-
-function filterRides(filter,button) {
-
-  currentRideFilter = filter;
-
-  document.querySelectorAll(".tab-btn").forEach(btn =>
-    btn.classList.remove("active")
-  );
-
-  button.classList.add("active");
-
-  renderRides(filter);
-}
-
-// PAYMENT MANAGEMENT
-function renderPayments() {
-
-  document.getElementById("paymentTable").innerHTML =
-    payments.map(payment => `
-
-    <tr>
-      <td>${payment.id}</td>
-      <td>${payment.passenger}</td>
-      <td>₦${payment.amount.toLocaleString()}</td>
-      <td>${payment.method}</td>
-      <td><span class="status ${
-        payment.status === "Paid" ? "approved" : "pending"
-      }">${payment.status}</span></td>
-    </tr>
-
-  `).join("");
-}
-
-// SEARCH
-document.getElementById("driverSearch")
-.addEventListener("input",function() {
-  renderDrivers(this.value);
-});
-
-document.getElementById("passengerSearch")
-.addEventListener("input",function() {
-  renderPassengers(this.value);
-});
-
-function logout() {
-  // Backend authentication will handle secure logout later.
-}
-
-// INITIALIZE
-updateStats();
-renderDrivers();
-renderPassengers();
-renderRides();
-renderPayments();
-
-</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+<script src="api.js"></script>
+<script src="admin-dashboard.js"></script>
 
 </body>
 </html>

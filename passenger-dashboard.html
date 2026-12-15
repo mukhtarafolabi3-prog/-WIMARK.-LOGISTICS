@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Passenger Dashboard | Wimrak Logistics</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
 <style>
 :root {
@@ -467,6 +468,7 @@ footer {
           <div id="currentRequest">
             <p class="empty">You don't have an active ride request.</p>
           </div>
+          <div id="trackingMap" style="height:320px;margin-top:18px;border-radius:10px;"></div>
         </div>
 
         <div class="card" id="history">
@@ -488,102 +490,10 @@ footer {
   © 2026 Wimrak Logistics. Move Smarter. Travel Better.
 </footer>
 
-<script>
-const bookingForm = document.getElementById("bookingForm");
-
-let rides = [];
-
-function updateDashboard() {
-  document.getElementById("totalRides").textContent = rides.length;
-
-  document.getElementById("activeRides").textContent =
-    rides.filter(ride => ride.status === "Pending").length;
-
-  const current = document.getElementById("currentRequest");
-  const history = document.getElementById("rideHistory");
-
-  const activeRide = rides.find(ride => ride.status === "Pending");
-
-  if (activeRide) {
-    current.innerHTML = `
-      <div class="ride-card">
-        <h3>${activeRide.pickup} → ${activeRide.destination}</h3>
-        <p>Vehicle: ${activeRide.vehicle}</p>
-        <p>Passengers: ${activeRide.passengers}</p>
-        <div class="fare">₦${activeRide.fare.toLocaleString()}</div>
-        <span class="status">${activeRide.status}</span>
-      </div>
-      <button class="small-btn" onclick="cancelRide(${activeRide.id})">
-        Cancel Request
-      </button>
-    `;
-  } else {
-    current.innerHTML =
-      '<p class="empty">You don\'t have an active ride request.</p>';
-  }
-
-  if (rides.length) {
-    history.innerHTML = rides.map(ride => `
-      <div class="ride-card">
-        <h3>${ride.pickup} → ${ride.destination}</h3>
-        <p>Fare: ₦${ride.fare.toLocaleString()}</p>
-        <span class="status">${ride.status}</span>
-      </div>
-    `).join("");
-  } else {
-    history.innerHTML =
-      '<p class="empty">Your previous rides will appear here.</p>';
-  }
-}
-
-bookingForm.addEventListener("submit", function(e) {
-  e.preventDefault();
-
-  if (rides.some(ride => ride.status === "Pending")) {
-    alert("You already have an active request. Cancel it before booking another.");
-    return;
-  }
-
-  const ride = {
-    id: Date.now(),
-    pickup: document.getElementById("pickup").value.trim(),
-    destination: document.getElementById("destination").value.trim(),
-    vehicle: document.getElementById("vehicle").value,
-    passengers: document.getElementById("passengers").value,
-    fare: Number(document.getElementById("fare").value),
-    status: "Pending"
-  };
-
-  if (ride.pickup.toLowerCase() === ride.destination.toLowerCase()) {
-    alert("Pickup and destination cannot be the same.");
-    return;
-  }
-
-  rides.unshift(ride);
-
-  document.getElementById("message").style.display = "block";
-  document.getElementById("message").textContent =
-    "Your ride request has been created in this demo.";
-
-  bookingForm.reset();
-  updateDashboard();
-});
-
-function cancelRide(id) {
-  const ride = rides.find(item => item.id === id);
-
-  if (ride && confirm("Are you sure you want to cancel this request?")) {
-    ride.status = "Cancelled";
-    updateDashboard();
-  }
-}
-
-function logout() {
-  // Authentication logout will be connected to the backend later.
-}
-
-updateDashboard();
-</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+<script src="api.js"></script>
+<script src="passenger-dashboard.js"></script>
 
 </body>
 </html>

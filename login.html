@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Login | Wimrak Logistics</title>
+<title>Login | Wimark Logistics</title>
 
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
@@ -311,7 +311,7 @@ body {
     <div class="login-banner">
 
         <a href="index.html" class="logo" style="color:white;text-decoration:none;">
-            WIMRAK<span>.</span>
+            WIMARK<span>.</span>
             <small>LOGISTICS</small>
         </a>
 
@@ -322,14 +322,14 @@ body {
             </h1>
 
             <p>
-                Sign in to your Wimrak account and enjoy
+                Sign in to your Wimark account and enjoy
                 convenient transportation, flexible fares
                 and reliable logistics services.
             </p>
         </div>
 
         <div class="banner-footer">
-            © 2026 Wimrak Logistics. All rights reserved.
+            © 2026 Wimark Logistics. All rights reserved.
         </div>
 
     </div>
@@ -477,7 +477,8 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
             method: "POST",
             body: JSON.stringify({
                 email: identifier,
-                password
+                password,
+                role: selectedRole
             })
         });
 
@@ -494,7 +495,8 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
 
         const destinations = {
             passenger: "passenger-dashboard.html",
-            driver: "driver-dashboard.html"
+            driver: "driver-dashboard.html",
+            admin: "admin-dashboard.html"
         };
 
         message.textContent = "Login successful. Redirecting...";

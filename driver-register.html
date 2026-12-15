@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Driver Registration | Wimrak Logistics</title>
+  <title>Driver Registration | Wimark Logistics</title>
 
   <style>
     :root {
@@ -257,14 +257,14 @@
 <body>
 
 <header>
-  <div class="logo">WIMRAK <span>LOGISTICS</span></div>
+  <div class="logo">WIMARK <span>LOGISTICS</span></div>
   <a href="index.html">← Back to Home</a>
 </header>
 
 <main class="container">
 
   <div class="intro">
-    <h1>Become a Wimrak Driver</h1>
+    <h1>Become a Wimark Driver</h1>
     <p>Register as a driver and join our growing transportation network.</p>
   </div>
 
@@ -457,14 +457,14 @@
         <input type="checkbox" id="terms" required>
         <label for="terms">
           I confirm that the information provided is accurate and that I agree
-          to Wimrak Logistics' <a href="#">Terms and Conditions</a>.
+          to Wimark Logistics' <a href="#">Terms and Conditions</a>.
         </label>
       </div>
 
       <div class="notice">
-        Your registration details and documents will need to be reviewed
-        before you can start accepting rides. This demo page does not yet
-        submit or upload information to a server.
+        Your registration details and vehicle will need to be reviewed
+        before you can start accepting rides. Document upload storage is
+        pending secure cloud storage configuration.
       </div>
 
       <button type="submit" class="submit-btn">
@@ -480,7 +480,7 @@
 </main>
 
 <footer>
-  © 2026 Wimrak Logistics. Move Smarter. Travel Better.
+  © 2026 Wimark Logistics. Move Smarter. Travel Better.
 </footer>
 
 <script src="api.js"></script>
@@ -556,19 +556,59 @@
     submitButton.disabled = true;
 
     try {
+      const fullName = document.getElementById("fullname").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+
       await window.wimrakApi.request("/auth/register", {
         method: "POST",
         body: JSON.stringify({
-          full_name: document.getElementById("fullname").value.trim(),
-          email: document.getElementById("email").value.trim(),
-          phone: document.getElementById("phone").value.trim(),
+          full_name: fullName,
+          email,
+          phone,
           password,
           role: "driver"
         })
       });
 
+      const login = await window.wimrakApi.request("/auth/login", {
+        method: "POST",
+        body: JSON.stringify({
+          email,
+          password,
+          role: "driver"
+        })
+      });
+
+      window.localStorage.setItem("wimrak_token", login.token);
+      window.localStorage.setItem("wimrak_user", JSON.stringify(login.user));
+
+      await window.wimrakApi.request("/drivers/me", {
+        method: "PATCH",
+        body: JSON.stringify({
+          date_of_birth: dob,
+          state: document.getElementById("state").value,
+          city: document.getElementById("city").value.trim(),
+          address: document.getElementById("address").value.trim(),
+          licence_number: document.getElementById("licenceNumber").value.trim(),
+          licence_expiry: expiry
+        })
+      });
+
+      await window.wimrakApi.request("/vehicles", {
+        method: "POST",
+        body: JSON.stringify({
+          vehicle_type: document.getElementById("vehicleType").value,
+          make: document.getElementById("vehicleMake").value.trim(),
+          model: document.getElementById("vehicleModel").value.trim(),
+          manufacture_year: Number(document.getElementById("vehicleYear").value),
+          colour: document.getElementById("vehicleColour").value.trim(),
+          plate_number: document.getElementById("plateNumber").value.trim()
+        })
+      });
+
       alert(
-        "Your driver account was created. Document review is not yet connected."
+        "Driver account, profile and vehicle details submitted for review."
       );
       this.reset();
     } catch (error) {

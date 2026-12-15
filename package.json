@@ -3,14 +3,22 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "start": "node wimrak-logistics/index.js"
+    "start": "node wimrak-logistics/index.js",
+    "migrate": "node wimrak-logistics/database/migrate.js",
+    "bootstrap-admin": "node wimrak-logistics/database/bootstrap-admin.js"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
+    "express-rate-limit": "^8.2.0",
+    "helmet": "^8.1.0",
     "jsonwebtoken": "^9.0.3",
-    "mysql2": "^3.26.6"
+    "mysql2": "^3.26.6",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.1"
   }
 }
